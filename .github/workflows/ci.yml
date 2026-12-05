@@ -54,6 +54,6 @@ jobs:
        # 4. Push Docker Image
       - name: Docker Push
         run: |
-          docker push ${{ secrets.DOCKERHUB_USERNAME }}/springboot-support-tivketing:v1 
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/springboot-support-ticketing:v1 
                 echo "Deployment completed"
             docker ps
