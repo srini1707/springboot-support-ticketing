@@ -34,3 +34,7 @@ jobs:
           distribution: temurin
           java-version: "21"
           cache: maven
+      
+       # 6. Maven build
+      - name: Maven Build
+        run: mvn  clean package
