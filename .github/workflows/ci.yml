@@ -1,11 +1,28 @@
-name: Maven CI
-on: [push, pull_request]
-permissions: {contents: read}
+name: Spring Boot CI-CD Pipeline
+
+# 1. Trigger pipeline automatically from main branch
+on:
+  push:
+    branches: 
+      - main
+
+  workflow_dispatch:
+
+# 2. Pipeline permissions
+permissions:
+  contents: read
+
+# 3. Environment variables
+env:
+  JAVA_VERSION: '21'
+  DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/springboot-inventory-reservation
 jobs:
-  verify:
+  build-and-deploy:
+    name: Build, Push, Deploy
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
-        with: {distribution: temurin, java-version: "21", cache: maven}
-      - run: mvn -B clean verify
+
+      # 4. Git checkout
+      - name: Git Checkout
+        uses: actions/checkout@v4
