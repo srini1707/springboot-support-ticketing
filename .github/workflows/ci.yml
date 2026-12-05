@@ -26,3 +26,11 @@ jobs:
       # 4. Git checkout
       - name: Git Checkout
         uses: actions/checkout@v4
+
+      # 5. Java setup
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
