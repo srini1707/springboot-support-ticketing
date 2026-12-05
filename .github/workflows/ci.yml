@@ -15,7 +15,7 @@ permissions:
 # 3. Environment variables
 env:
   JAVA_VERSION: '21'
-  DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/springboot-inventory-reservation
+  DOCKER_IMAGE: ${{ secrets.DOCKERHUB_USERNAME }}/springboot-support-ticketing
 jobs:
   build-and-deploy:
     name: Build, Push, Deploy
@@ -45,3 +45,8 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+        # Build Docker Image
+      - name: Docker Build
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/springboot-support-ticketing:v1 .
